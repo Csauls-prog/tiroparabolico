@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Calculadora Tiro Parabólico</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap"
+    rel="stylesheet" />
+  
+   <link rel="stylesheet" href="style.css" />
+  
+</head>
+
+<body>
+
+  <div class="clouds-wrapper">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+</div>
+  <canvas class="particle-canvas" id="canvas"></canvas>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header>
+      <div class="badge">·Física I ·</div>
+      <h1>Calculadora <span>TP</span></h1>
+      <p class="subtitle">Tiro Parabolico</p>
+    </header>
+
+    <!-- Inputs -->
+   <!-- PANEL DE DATOS -->
+<div class="card">
+
+  <div class="card-title">
+    Datos Iniciales
+  </div>
+
+  <div class="fields">
+
+    <!-- Velocidad inicial -->
+    <div class="field-row">
+      <label class="field-label">
+        <span class="sym">V₀</span> — Velocidad inicial
+      </label>
+
+      <input type="number" id="vo" placeholder="Ej: 25" />
+
+      <select id="voUnit">
+        <option value="1">m/s</option>
+        <option value="0.277778">km/h</option>
+      </select>
+    </div>
+
+    <!-- Angulo -->
+    <div class="field-row">
+      <label class="field-label">
+        <span class="sym">θ</span> — Ángulo de lanzamiento
+      </label>
+
+      <input type="number" id="angulo" placeholder="Ej: 45" />
+
+      <select id="anguloUnit">
+        <option value="deg">°</option>
+        <option value="rad">rad</option>
+      </select>
+    </div>
+
+    <!-- Altura inicial -->
+    <div class="field-row">
+      <label class="field-label">
+        <span class="sym">y₀</span> — Altura inicial
+      </label>
+
+      <input type="number" id="alturaInicial" placeholder="Ej: 0" />
+
+      <select id="alturaUnit">
+        <option value="1">m</option>
+        <option value="0.01">cm</option>
+      </select>
+    </div>
+
+    <!-- Tiempo -->
+    <div class="field-row">
+      <label class="field-label">
+        <span class="sym">t</span> — Tiempo
+      </label>
+
+      <input type="number" id="tiempo" placeholder="Ej: 5" />
+
+      <select id="tUnit">
+        <option value="1">s</option>
+      </select>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- BOTONES -->
+<div class="card">
+
+  <div class="formulas-title">
+    Cálculos
+  </div>
+
+  <div class="formula-grid">
+
+    <button class="formula-btn" onclick="calcularAlturaMaxima()">
+      <span class="find">CALCULAR</span>
+      <span class="target">Hmax</span>
+      <span class="eq">
+        Hmax
+      </span>
+    </button>
+
+    <button class="formula-btn" onclick="calcularAlcance()">
+      <span class="find">CALCULAR</span>
+      <span class="target">Rango</span>
+      <span class="eq">
+        Alcance Horizontal
+      </span>
+    </button>
+
+    <button class="formula-btn" onclick="calcularTiempoVuelo()">
+      <span class="find">CALCULAR</span>
+      <span class="target">Tiempo</span>
+      <span class="eq">
+        Tiempo Total
+      </span>
+    </button>
+
+    <button class="formula-btn" onclick="calcularVelocidadX()">
+      <span class="find">CALCULAR</span>
+      <span class="target">Vx</span>
+      <span class="eq">
+        Velocidad Horizontal
+      </span>
+    </button>
+
+    <button class="formula-btn" onclick="calcularVelocidadY()">
+      <span class="find">CALCULAR</span>
+      <span class="target">Vy</span>
+      <span class="eq">
+        Velocidad Vertical
+      </span>
+    </button>
+
+  </div>
+
+</div>
+
+<!-- RESULTADOS -->
+<div class="card">
+
+  <div class="card-title"> Resultado </div>
+
+  <div class="result-box" id="resultado">
+
+    Esperando cálculo...
+
+  </div>
+
+</div>
+
+<!-- SIMULACION -->
+<div class="card">
+
+  <div class="card-title">
+    Simulación
+  </div>
+
+  <div class="anim-canvas-wrap">
+    <canvas id="animCanvas"></canvas>
+  </div>
+
+</div>
+
+    <!-- Formula buttons -->
+</div>
+
+    <!-- Result -->
+  <!-- ─── Scripts ──────────────────────────────────────────── -->
+  <script src="app.js"></script>
+  <script src="animation.js"></script>
+</body>
+
+</html>

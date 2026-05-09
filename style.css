@@ -1,0 +1,345 @@
+/* ─── Variables (Adaptadas para un tema Claro y Etéreo) ─── */
+:root {
+    /* Paleta de colores inspirada en el cielo */
+    --bg-sky: #f0f7ff;          /* Azul cielo muy pálido */
+    --surface-cloud: rgba(255, 255, 255, 0.65); /* Transparencia suave */
+    --card-float: rgba(255, 255, 255, 0.85);
+    --border-soft: rgba(180, 210, 255, 0.3); /* Borde azulado muy suave */
+    
+    /* Colores de acento pastel */
+    --accent: #2e90ff;          /* Azul vibrante, como el cielo claro */
+    --accent-light: #89c4ff;
+    --danger: #ff6b8a;          /* Rosa pastel suave */
+    --text-main: #2a3b50;       /* Azul marino oscuro suave */
+    --text-muted: #7e94ac;      /* Azul grisáceo suave */
+    
+    /* Bordes y Fuentes (mantenemos la estructura) */
+    --radius: 18px;             /* Bordes más redondeados para suavidad */
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+    
+    /* Sombra de "flotación" */
+    --shadow-cloud: 0 10px 30px rgba(100, 150, 200, 0.08);
+}
+
+/* ─── Reset & Base ──────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    
+    background-color: var(--bg-sky);
+    color: var(--text-main);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ─── Fondo de Nubes Animado ─────────────────────── */
+/* Quitamos la rejilla y los orbes cyberpunk */
+/* Contenedor de nubes */
+.clouds-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(to bottom, #d6eaff 0%, #ffffff 100%);
+    overflow: hidden;
+}
+
+/* Estilo base de cada nube */
+.cloud {
+    position: absolute;
+    background: white;
+    filter: blur(60px); /* Esto las hace suaves como vapor */
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+/* Nube 1: Grande y lenta */
+.c1 {
+    width: 500px;
+    height: 300px;
+    top: 10%;
+    left: -10%;
+    animation: drift 50s linear infinite;
+}
+
+/* Nube 2: Mediana y más rápida */
+.c2 {
+    width: 400px;
+    height: 250px;
+    top: 50%;
+    right: -10%;
+    animation: drift 35s linear infinite reverse;
+}
+
+/* Nube 3: Pequeña y baja */
+.c3 {
+    width: 300px;
+    height: 200px;
+    top: 80%;
+    left: 20%;
+    animation: drift 45s linear infinite;
+}
+
+/* Animación de desplazamiento horizontal */
+@keyframes drift {
+    from {
+        transform: translateX(-200px) scale(1);
+    }
+    to {
+        transform: translateX(calc(100vw + 200px)) scale(1.1);
+    }
+}
+@keyframes driftSlow {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 30px); }
+}
+
+/* ─── Layout wrapper ────────────────────────────── */
+.wrapper {
+    position: relative;
+    z-index: 1; /* Por encima de las nubes de fondo */
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ─── Header ────────────────────────────────────── */
+header {
+    text-align: center;
+    animation: fadeDown .8s ease both;
+}
+
+.badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(46, 144, 255, 0.1);
+    border: 1px solid rgba(46, 144, 255, 0.2);
+    border-radius: 99px;
+    padding: .3rem .9rem;
+    margin-bottom: .85rem;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--text-main);
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+.subtitle {
+    margin-top: .5rem;
+    color: var(--text-muted);
+    font-size: .9rem;
+    font-family: var(--mono);
+}
+
+/* ─── Card (Efecto Cloudmorphism) ───────────────── */
+.card {
+    
+    background: rgba(255, 255, 255, 0.4); /* Muy transparente */
+    backdrop-filter: blur(15px); /* Desenfoque del fondo */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+}
+
+/* Quitamos la línea de acento superior neón */
+.card::before { display: none; }
+
+.card-title {
+    font-size: .75rem;
+    font-family: var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+
+/* ─── Input rows ────────────────────────────────── */
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: .5rem;
+    align-items: center;
+}
+
+.field-label {
+    grid-column: 1 / -1;
+    font-size: .72rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    letter-spacing: .08em;
+    margin-bottom: -.25rem;
+}
+
+.field-label .sym {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+input[type="text"],
+input[type="number"] {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    color: var(--text-main);
+    font-family: var(--mono);
+    font-size: .95rem;
+    padding: .7rem 1rem;
+    width: 100%;
+    transition: all .2s;
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: var(--accent-light);
+    background: white;
+    box-shadow: 0 0 15px rgba(46, 144, 255, 0.15);
+}
+
+select {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: .8rem;
+    padding: .7rem .8rem;
+    cursor: pointer;
+    outline: none;
+    transition: all .2s;
+}
+
+select:focus {
+    border-color: var(--accent-light);
+    background: white;
+}
+
+/* ─── Formula buttons ───────────────────────────── */
+.formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: .8rem;
+}
+
+.formula-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-family: var(--mono);
+    font-size: .75rem;
+    padding: 1rem .6rem;
+    cursor: pointer;
+    transition: all .3s ease;
+    box-shadow: 0 2px 5px rgba(100, 150, 200, 0.05);
+}
+
+/* Quitamos el gradiente cyberpunk al hover */
+.formula-btn::after { display: none; }
+
+.formula-btn:hover {
+    background: white;
+    border-color: var(--accent-light);
+    color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(46, 144, 255, 0.1);
+}
+
+.formula-btn:active {
+    transform: translateY(0);
+}
+
+.formula-btn .find {
+    color: var(--text-muted);
+}
+
+.formula-btn .eq {
+    color: var(--accent-light); /* Azul pastel para la formula secundaria */
+}
+
+.formula-btn .target {
+    color: var(--accent); /* Azul principal para el objetivo */
+}
+
+/* ─── Result section ────────────────────────────── */
+#resultado {
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border-soft);
+    box-shadow: inset 0 2px 5px rgba(100, 150, 200, 0.05);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+/* Cambiamos el flash neón por un brillo suave y luminoso */
+#resultado.flash {
+    box-shadow: 0 0 20px rgba(46, 144, 255, 0.3);
+    animation: resultGlow .6s ease;
+}
+
+@keyframes resultGlow {
+    0% { background: rgba(255, 255, 255, 0.9); }
+    50% { background: white; }
+    100% { background: rgba(255, 255, 255, 0.9); }
+}
+
+.btn-clear {
+    background: white;
+    border: 1px solid rgba(255, 107, 138, 0.2);
+    color: var(--danger);
+    transition: all .2s;
+}
+
+.btn-clear:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+    box-shadow: 0 5px 15px rgba(255, 107, 138, 0.2);
+}
+
+/* ─── Info/formula reference ────────────────────── */
+.ref-item {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+}
+
+.ref-item .ref-eq {
+    color: var(--accent-light);
+}
+
+/* Quitamos el canvas de partículas cyberpunk */
+.particle-canvas { display: none; }
+
+/* ─── Error state ───────────────────────────────── */
+#resultado.error {
+    color: var(--danger);
+    box-shadow: 0 0 15px rgba(255, 107, 138, 0.15);
+    border-color: rgba(255, 107, 138, 0.3);
+}
